@@ -1,0 +1,105 @@
+GET http://localhost:4004/
+ 
+###
+GET http://localhost:4004/odata/v4/catalog
+
+### Metadata (EDMX schema)
+GET http://localhost:4004/odata/v4/catalog/$metadata
+
+
+### Display all PurchaseOrder
+GET http://localhost:4004/odata/v4/catalog/POs
+
+### Single PurchaseOrder
+GET http://localhost:4004/odata/v4/catalog/POs/02BD2137-0890-1EEA-A6C2-BB55C1978999
+
+### Single PurchaseOrder with items
+GET http://localhost:4004/odata/v4/catalog/POs/02BD2137-0890-1EEA-A6C2-BB55C1978999?$expand=Items
+
+
+
+###
+GET http://localhost:4004/odata/v4/catalog/BusinessPartnerSet
+
+### Service document (lists all entity sets)
+GET http://localhost:4004/odata/v4/catalog
+
+
+### Business Partners
+GET http://localhost:4004/odata/v4/catalog/BusinessPartnerSet
+
+### Addresses
+GET http://localhost:4004/odata/v4/catalog/AddressSet
+
+### Employees
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet
+
+### Purchase Order Items
+GET http://localhost:4004/odata/v4/catalog/PurchaseOrderItems
+
+### Purchase Orders (with $expand into Items, since you set up the redirect)
+GET http://localhost:4004/odata/v4/catalog/PurchaseOrder?$expand=Items
+
+### Aggregated product values view
+GET http://localhost:4004/odata/v4/catalog/CProductValuesView
+
+###
+GET http://localhost:4004/odata/v4/catalog
+
+### Top 2 employee 
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet?$top=2
+
+### get based on ID
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet?ID="02BD2137-0890-1EEA-A6C2-BB55C19787FB"
+
+### get based on ID
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet('02BD2137-0890-1EEA-A6C2-BB55C19787FB')
+
+### get based on name   INCORRECT
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet("nameFirst"='Sally')
+### Get employee(s) by name
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet?$filter=nameFirst eq 'Sally'
+
+### Partial/substring match instead of exact
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet?$filter=contains(nameFirst,'Sal')
+
+### Case-insensitive exact match
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet?$filter=tolower(nameFirst) eq 'sally'
+
+### Combine with $top if you expect multiple matches
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet?$filter=nameFirst eq 'Sally'&$top=5
+
+### get all records + Total count
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet?$count=true
+
+### Top 2 employees, with total count included
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet?$top=2&$count=true
+
+### Total count
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet/$count
+
+
+### Create new employee
+POST http://localhost:4004/odata/v4/catalog/EmployeeSet
+Content-Type: application/json
+
+{
+  "nameFirst": "Alice",
+  "nameLast": "Cooper",
+  "email": "alice.cooper@example.com",
+  "salaryAmount": 5500,
+  "Currency@odata.bind": "Currencies('USD')"
+}
+
+### Get the employee which was created
+### (replace <ID> with the "ID" value from the POST response body)
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet('a5915a3a-149f-4ed0-a5da-73163d03d306')
+
+### Update employee salary
+PATCH http://localhost:4004/odata/v4/catalog/EmployeeSet('02BD2137-0890-1EEA-A6C2-BB55C19787FB')
+       Content-Type: application/json
+
+{
+  "salaryAmount": 8800
+}
+
