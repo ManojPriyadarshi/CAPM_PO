@@ -1,5 +1,6 @@
-GET http://localhost:4004/
- 
+###
+GET http://localhost:4004/ 
+
 ###
 GET http://localhost:4004/odata/v4/catalog
 
@@ -84,22 +85,90 @@ POST http://localhost:4004/odata/v4/catalog/EmployeeSet
 Content-Type: application/json
 
 {
-  "nameFirst": "Alice",
+  "nameFirst": "Manoj1",
   "nameLast": "Cooper",
   "email": "alice.cooper@example.com",
-  "salaryAmount": 5500,
+  "salaryAmount": 550000,
   "Currency@odata.bind": "Currencies('USD')"
 }
 
 ### Get the employee which was created
 ### (replace <ID> with the "ID" value from the POST response body)
-GET http://localhost:4004/odata/v4/catalog/EmployeeSet('a5915a3a-149f-4ed0-a5da-73163d03d306')
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet('02BD2137-0890-1EEA-A6C2-BB55C19787FB')
 
 ### Update employee salary
 PATCH http://localhost:4004/odata/v4/catalog/EmployeeSet('02BD2137-0890-1EEA-A6C2-BB55C19787FB')
        Content-Type: application/json
 
 {
-  "salaryAmount": 8800
+  "salaryAmount": 22000
 }
 
+### display POs
+GET http://localhost:4004/odata/v4/catalog/POs
+
+### single Po GROSS_AMOUNT": 43914,
+GET http://localhost:4004/odata/v4/catalog/POs/02BD2137-0890-1EEA-A6C2-BB55C1978999
+
+### PO with Items
+GET http://localhost:4004/odata/v4/catalog/POs/02BD2137-0890-1EEA-A6C2-BB55C1979007?$expand=Items
+
+#### single PO
+get http://localhost:4004/odata/v4/catalog/POs('02BD2137-0890-1EEA-A6C2-BB55C1978999')
+
+### Boosting a order
+POST  http://localhost:4004/odata/v4/catalog/POs('02BD2137-0890-1EEA-A6C2-BB55C1978999')/CatalogService.boost
+  Content-Type: application/json
+  
+  {}
+
+
+#### largets order
+get http://localhost:4004/odata/v4/catalog/CatalogService.largetOrder()
+
+ ### my service mysrvdemo/ReadEmployeeServ
+ GET http://localhost:4004/odata/v4/catalog/POs
+
+
+### display POs
+GET http://localhost:4004/odata/v4/catalog/POs
+
+### My serv  -->  '/mysrvdemo'  inactive
+GET http://localhost:4004/odata/v4/mysrvdemo/ReadEmployeeServ
+
+### new call mysrvdemo -->  'mysrvdemo'  active
+GET http://localhost:4004/mysrvdemo/ReadEmployeeServ
+
+###  entity get with dynamic where condition
+GET http://localhost:4004/mysrvdemo/ReadEmployeeServ/02BD2137-0890-1EEA-A6C2-BB55C19787FB
+
+### get all records
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet
+
+### employee  ?$top=10 f989f9c1-a23d-40fa-8ffe-c99084147606
+GET http://localhost:4004/odata/v4/catalog/EmployeeSet/1abc3d4a-aad6-411f-bc7b-c4305ef8cf21
+ 
+### custom POST TO INSERT DATA
+POST http://localhost:4004/mysrvdemo/InertEmployeeServ
+Content-Type: application/json
+
+{
+  "nameFirst": "Aryan",
+  "nameLast": "Custom",
+  "email": "custom@example.com",
+  "salaryAmount": 550000,
+  "Currency@odata.bind": "Currencies('USD')"
+}
+
+
+##### udpate data
+patch http://localhost:4004/mysrvdemo/UpdateEmployeeServ/dcc318fe-4a05-44de-b98d-a911f4da7fcd
+ Content-Type: application/json
+
+{
+  "nameFirst" : "Aryan",
+  "nameLast" : "Priyadarshi"
+}
+
+### delete records 307db1fd-1367-4e4e-90e8-1676c8654e53
+DELETE http://localhost:4004/odata/v4/catalog/EmployeeSet/bea147c1-327e-4d2b-9f5b-ae39608425a3

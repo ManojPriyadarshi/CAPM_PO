@@ -91,7 +91,8 @@ context transaction
         PO_ID : String(40);
         PARTNER_GUID : Association to one master.businesspartner;
         LIFECYCLE_STATUS : String(1);
-        OVERALL_STATUS : String(1);
+        OVERALL_STATUS : String(1);        
+        NOTE           : String(10) default 'null';
         Items : Association to many poitems on Items.PARENT_KEY = $self;
     }
 
